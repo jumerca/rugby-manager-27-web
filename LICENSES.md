@@ -7,7 +7,7 @@
 | Maillage humain de base | MakeHuman, communauté MakeHuman | CC0 (maillage et cibles de base) |
 | Cycles de marche et de course | Carnegie Mellon Graphics Lab, mocap.cs.cmu.edu, financement NSF EIA-0196217 | Libre d'usage, y compris commercial ; revente des données brutes interdite |
 | Barlow, Barlow Condensed | The Barlow Project Authors | SIL Open Font License 1.1 (`game/assets/fonts/OFL.txt`) |
-| Logos réels des clubs et du Top 14 (`game/assets/logos/`, absents du dépôt et de la version web) | Pages Wikipédia des clubs | **Marques déposées des clubs et de la ligue, aucun droit acquis** : usage personnel seulement |
+| Logos réels des clubs, et des compétitions (`game/assets/logos/`, absents du dépôt et de la version web) | Pages Wikipédia des clubs ; RugbyPass pour les compétitions | **Marques déposées des clubs et des organisateurs, aucun droit acquis** : usage personnel seulement |
 | Tenues des clubs (`game/data/kits.json`) | Couleurs et motifs relevés sur Wikipédia, redessinés par le jeu | Sans logo de marque ; usage personnel |
 | Logo du jeu, écussons et emblèmes originaux, combinaisons, panneaux, textures, sons, gestes de rugby | Créés pour le projet par les scripts de `tools/` | JLG Creative |
 | Effectifs, staffs, calendrier, résultats | Wikipédia en français | CC BY-SA 4.0 |
