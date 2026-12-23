@@ -1,1 +1,1 @@
-{"name": "Rugby Manager 27", "short_name": "RM27", "lang": "fr", "start_url": "./", "display": "fullscreen", "orientation": "landscape", "background_color": "#070f1f", "theme_color": "#070f1f", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}
+{"name": "Rugby Manager 27", "short_name": "RM27", "lang": "fr", "start_url": "./", "display": "fullscreen", "orientation": "any", "background_color": "#070f1f", "theme_color": "#070f1f", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}
