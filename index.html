@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Rugby Manager 27</title>
+<meta name="description" content="Rugby Manager 27, jeu de management de rugby à XV en 3D de JLG Creative : composition, tactique, match simulé et statistiques.">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#070f1f">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<style>
+html,body,#canvas{margin:0;padding:0;border:0}
+html,body{height:100%;background:#070f1f;color:#fff;overflow:hidden;touch-action:none;font-family:system-ui,"Segoe UI",Roboto,sans-serif}
+#canvas{display:block;outline:none}
+#load{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#070f1f;text-align:center;padding:24px;box-sizing:border-box}
+#load img{width:min(420px,70vw);height:auto;max-height:52vh;object-fit:contain}
+#load p{margin:0;font-size:17px;max-width:34em}
+#bar{width:min(420px,70vw);height:8px;border-radius:4px;background:#1b2c4f;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:#d9b25f}
+#turn{display:none}
+@media (orientation:portrait) and (pointer:coarse){#turn{position:fixed;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;text-align:center;padding:2rem;background:#070f1f;font-size:1.4rem;font-weight:600}}
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0"></canvas>
+<div id="load"><img src="index.png" alt="Rugby Manager 27"><div id="bar"><i></i></div><p id="msg" role="status">Chargement du jeu…</p></div>
+<div id="turn">Tourne ton appareil en mode paysage</div>
+<script>
+// Les gros fichiers sont servis compressés (gzip) et décompressés ici, avant d'être remis au moteur.
+{
+  const packed = {"index.side.wasm": ["index.side.wasm.gz", 9953751], "index.wasm": ["index.wasm.gz", 581510], "librm27.web.template_release.wasm32.nothreads.wasm": ["librm27.web.template_release.wasm32.nothreads.wasm.gz", 179569], "index.pck": ["index.pck", 9867708]};  // nom demandé par le moteur -> [fichier servi, octets compressés]
+  const total = Object.values(packed).reduce((a, p) => a + p[1], 0);
+  const got = {}, native = window.fetch.bind(window), msg = document.getElementById('msg'), bar = document.querySelector('#bar i');
+  const show = () => {
+    const n = Math.min(total, Object.values(got).reduce((a, b) => a + b, 0));
+    bar.style.width = (100 * n / total) + '%';
+    msg.textContent = n < total ? `Chargement du jeu… ${(n / 1048576).toFixed(0)} sur ${(total / 1048576).toFixed(0)} Mo` : 'Préparation du stade…';
+  };
+  const load = async (name) => {
+    const [file, size] = packed[name], r = await native(file);
+    if (!r.ok) throw new Error(`Fichier ${file} : erreur ${r.status}`);
+    const reader = r.body.getReader(), parts = []; let n = 0;
+    for (;;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); n += value.length; got[name] = Math.min(size, n); show(); }
+    got[name] = size; show();
+    let blob = new Blob(parts); const h = new Uint8Array(await blob.slice(0, 2).arrayBuffer());
+    if (h[0] === 0x1f && h[1] === 0x8b) blob = await new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).blob();
+    return new Response(blob, { status: 200, headers: { 'Content-Type': name.endsWith('.wasm') ? 'application/wasm' : 'application/octet-stream' } });
+  };
+  window.fetch = (u, o) => {
+    const name = String(u && u.url || u).split('?')[0].split('/').pop();
+    return packed[name] ? load(name) : native(u, o);
+  };
+}
+</script>
+<script src="index.js"></script>
+<script>
+{
+  const fail = (e) => { console.error(e); document.getElementById('msg').textContent = 'Le jeu n’a pas pu démarrer : ' + (e && e.message || e); };
+  const missing = Engine.getMissingFeatures({ threads: false });
+  if (missing.length) fail(new Error(missing.join(', ')));
+  else new Engine({"args": [], "canvasResizePolicy": 2, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": false, "executable": "index", "experimentalVK": false, "fileSizes": {"index.pck": 9867708, "index.wasm": 1509558}, "focusCanvas": true, "gdextensionLibs": ["librm27.web.template_release.wasm32.nothreads.wasm"], "godotPoolSize": 4}).startGame({}).then(() => document.getElementById('load').remove(), fail);
+}
+</script>
+</body>
+</html>
