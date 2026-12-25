@@ -32,7 +32,7 @@ html,body{height:100vh;height:100dvh;background:#070f1f;color:#fff;overflow:hidd
 <script>
 // Les gros fichiers sont servis compressés (gzip) et décompressés ici, avant d'être remis au moteur.
 {
-  const packed = {"index.side.wasm": ["index.side.wasm.gz", 9953751], "index.wasm": ["index.wasm.gz", 581510], "librm27.web.template_release.wasm32.nothreads.wasm": ["librm27.web.template_release.wasm32.nothreads.wasm.gz", 232749], "index.pck": ["index.pck", 12173008]};  // nom demandé par le moteur -> [fichier servi, octets compressés]
+  const packed = {"index.side.wasm": ["index.side.wasm.gz", 9953751], "index.wasm": ["index.wasm.gz", 581510], "librm27.web.template_release.wasm32.nothreads.wasm": ["librm27.web.template_release.wasm32.nothreads.wasm.gz", 236260], "index.pck": ["index.pck", 12172224]};  // nom demandé par le moteur -> [fichier servi, octets compressés]
   const total = Object.values(packed).reduce((a, p) => a + p[1], 0);
   const got = {}, native = window.fetch.bind(window), msg = document.getElementById('msg'), bar = document.querySelector('#bar i');
   const show = () => {
@@ -72,7 +72,7 @@ html,body{height:100vh;height:100dvh;background:#070f1f;color:#fff;overflow:hidd
   const fail = (e) => { console.error(e); document.getElementById('msg').textContent = 'Le jeu n’a pas pu démarrer : ' + (e && e.message || e); };
   const missing = Engine.getMissingFeatures({ threads: false });
   if (missing.length) fail(new Error(missing.join(', ')));
-  else new Engine({"args": [], "canvasResizePolicy": 2, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": false, "executable": "index", "experimentalVK": false, "fileSizes": {"index.pck": 12173008, "index.wasm": 1509558}, "focusCanvas": true, "gdextensionLibs": ["librm27.web.template_release.wasm32.nothreads.wasm"], "godotPoolSize": 4}).startGame({}).then(() => {
+  else new Engine({"args": [], "canvasResizePolicy": 2, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": false, "executable": "index", "experimentalVK": false, "fileSizes": {"index.pck": 12172224, "index.wasm": 1509558}, "focusCanvas": true, "gdextensionLibs": ["librm27.web.template_release.wasm32.nothreads.wasm"], "godotPoolSize": 4}).startGame({}).then(() => {
     // Sur téléphone et tablette, le navigateur n'accorde le plein écran que sur un geste : le bouton « Jouer » le demande, puis chaque retour dans le jeu.
     const load = document.getElementById('load'), el = document.documentElement, touch = matchMedia('(pointer:coarse)').matches;
     const ask = el.requestFullscreen || el.webkitRequestFullscreen, on = () => document.fullscreenElement || document.webkitFullscreenElement;
